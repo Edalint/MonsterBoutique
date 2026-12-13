@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5916de1a0d542f5459b8d25014edf1ff, type: 3}
+  m_Name: Dip
+  m_EditorClassIdentifier: Assembly-CSharp::CustomerData
+  id: CUS_Dip
+  displayName: Dip
+  monsterType: Perro
+  description: "Le vender\xE1 el alma al gobierno de israel"

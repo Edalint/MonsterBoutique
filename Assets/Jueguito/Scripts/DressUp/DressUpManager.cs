@@ -3,85 +3,163 @@ using UnityEngine;
 
 public class DressUpManager : MonoBehaviour
 {
-    // Prendas disponibles de cada categoria
-    [SerializeField] private GameObject[] tops;
-    [SerializeField] private GameObject[] bottoms;
+    [SerializeField] private ClothingSlot[] slots;
 
-    // Conjunto inicial
     private void Start()
     {
-        EquipTop(0);
-        EquipBottom(0);
+        if (slots == null)
+        {
+            return;
+        }
+
+        foreach (ClothingSlot slot in slots)
+        {
+            if (slot != null)
+            {
+                EquipSlot(slot.Category, slot.InitialIndex);
+            }
+        }
     }
 
-    // Equipar prendas
-    public void EquipTop(int index)
+    // Buscar una categoria
+    private ClothingSlot FindSlot(ClothingCategory category)
     {
-        EquipClothing(tops, index);
+        if (slots == null)
+        {
+            return null;
+        }
+
+        foreach (ClothingSlot slot in slots)
+        {
+            if (slot != null && slot.Category == category)
+            {
+                return slot;
+            }
+        }
+
+        return null;
     }
 
-    public void EquipBottom(int index)
+    // Equipar cualquier categoria de ropa
+    public void EquipSlot(ClothingCategory category, int index)
     {
-        EquipClothing(bottoms, index);
-    }
+        ClothingSlot slot = FindSlot(category);
 
-    // Desequipar prendas
-    [ContextMenu("Test - Remove Top")]
-    public void RemoveTop()
-    {
-        EquipTop(-1);
-    }
+        if (slot == null)
+        {
+            Debug.LogWarning("No existe el slot: " + category);
+            return;
+        }
 
-    [ContextMenu("Test - Remove Bottom")]
-    public void RemoveBottom()
-    {
-        EquipBottom(-1);
-    }
+        GameObject[] items = slot.Items;
 
-    // Logica principal del equipamiento
-    private void EquipClothing(GameObject[] clothes, int index)
-    {
-        if (clothes == null || index < -1 || index >= clothes.Length)
+        if (items == null || index < -1 || index >= items.Length)
         {
             Debug.LogWarning("Indice de prenda no valido");
             return;
         }
 
-        for (int i = 0; i < clothes.Length; i++)
+        for (int i = 0; i < items.Length; i++)
         {
-            if (clothes[i] != null)
+            if (items[i] != null)
             {
-                clothes[i].SetActive(i == index);
-            }
-            else
-            {
-                Debug.LogWarning("Hay una prenda sin asignar");
+                items[i].SetActive(i == index);
             }
         }
     }
 
-    // Funciones temporales para hacer pruebas
-    [ContextMenu("Test - Pink Top")]
-    private void TestPinkTop()
+    // Desequipar cualquier categoria
+    public void RemoveSlot(ClothingCategory category)
     {
-        EquipTop(0);
+        EquipSlot(category, -1);
     }
 
-    [ContextMenu("Test - Black Top")]
-    private void TestBlackTop()
+    // Obtener los datos de cualquier prenda equipada
+    public ClothingData GetEquippedData(ClothingCategory category)
     {
-        EquipTop(1);
+        ClothingSlot slot = FindSlot(category);
+
+        if (slot == null || slot.Items == null)
+        {
+            return null;
+        }
+
+        foreach (GameObject clothing in slot.Items)
+        {
+            if (clothing != null && clothing.activeSelf)
+            {
+                ClothingItem item =
+                    clothing.GetComponent<ClothingItem>();
+
+                if (item != null && item.Data != null &&
+                    item.Data.Category == category)
+                {
+                    return item.Data;
+                }
+
+                Debug.LogWarning("Datos incorrectos en: " + clothing.name);
+                return null;
+            }
+        }
+
+        return null;
     }
 
-    [ContextMenu("Test - Purple Bottom")]
-    private void TestPurpleBottom()
+    // Compatibilidad con los botones anteriores
+    public void EquipTop(int index)
     {
-        EquipBottom(0);
+        EquipSlot(ClothingCategory.Top, index);
     }
 
-    [ContextMenu("Test - Blue Bottom")]
-    private void TestBlackBottom()
+    public void EquipBottom(int index)
     {
-        EquipBottom(1);
+        EquipSlot(ClothingCategory.Bottom, index);
+    }
+
+    public void RemoveTop()
+    {
+        RemoveSlot(ClothingCategory.Top);
+    }
+
+    public void RemoveBottom()
+    {
+        RemoveSlot(ClothingCategory.Bottom);
+    }
+
+    public ClothingData CurrentTop =>
+        GetEquippedData(ClothingCategory.Top);
+
+    public ClothingData CurrentBottom =>
+        GetEquippedData(ClothingCategory.Bottom);
+
+    // Prueba del conjunto equipado
+    [ContextMenu("Test - Show Outfit Data")]
+    private void ShowOutfitData()
+    {
+        int total = 0;
+
+        if (slots == null)
+        {
+            return;
+        }
+
+        foreach (ClothingSlot slot in slots)
+        {
+            if (slot == null)
+            {
+                continue;
+            }
+
+            ClothingData data = GetEquippedData(slot.Category);
+
+            if (data != null)
+            {
+                Debug.Log($"{data.DisplayName} | {data.Style} | {data.Color}");
+
+                total += data.SalePrice;
+            }
+        }
+
+        Debug.Log($"Precio total del conjunto: {total} monedas");
     }
 }
