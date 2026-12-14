@@ -19,9 +19,10 @@ public enum FashionStyle
 
 public enum ClothingColor
 {
-    Pink,
-    Black,
-    Purple,
+    Pink = 0,
+    Black = 1,
+    Purple = 2,
+    Blue = 3
     
 }
 

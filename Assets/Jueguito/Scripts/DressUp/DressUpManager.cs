@@ -105,6 +105,50 @@ public class DressUpManager : MonoBehaviour
         return null;
     }
 
+    // Guardar fichas de prendas, sin objetos de la escena.
+    public ClothingData[] GetEquippedClothes()
+    {
+        var items = new System.Collections.Generic.List<ClothingData>();
+        if (slots == null) return items.ToArray();
+        foreach (ClothingSlot slot in slots)
+        {
+            if (slot == null) continue;
+            ClothingData data = GetEquippedData(slot.Category);
+            if (data != null) items.Add(data);
+        }
+        return items.ToArray();
+    }
+
+    // null indica ropa inicial. Un array vacío indica que se quitó todo.
+    public void ShowOutfit(ClothingData[] outfit)
+    {
+        if (slots == null) return;
+        foreach (ClothingSlot slot in slots)
+        {
+            if (slot == null || slot.Items == null) continue;
+            if (outfit == null)
+            {
+                EquipSlot(slot.Category, slot.InitialIndex);
+                continue;
+            }
+            int selected = -1;
+            for (int i = 0; i < slot.Items.Length; i++)
+            {
+                GameObject obj = slot.Items[i];
+                if (obj == null) continue;
+                ClothingItem item = obj.GetComponent<ClothingItem>();
+                if (item != null && item.Data != null &&
+                    item.Data.Category == slot.Category &&
+                    System.Array.IndexOf(outfit, item.Data) >= 0)
+                {
+                    selected = i;
+                    break;
+                }
+            }
+            EquipSlot(slot.Category, selected);
+        }
+    }
+
     // Compatibilidad con los botones anteriores
     public void EquipTop(int index)
     {

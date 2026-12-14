@@ -33,6 +33,13 @@ public class OrderManager : MonoBehaviour
             return;
         }
 
+        VisitSession session = VisitSession.Instance;
+        if (session != null && session.IsInProgress)
+        {
+            SetOrder(session.CurrentOrder);
+            return;
+        }
+
         // Pedido provisional para probar la escena
         if (currentOrder == null &&
             orders != null && orders.Length > 0)
@@ -103,6 +110,9 @@ public class OrderManager : MonoBehaviour
             return;
         }
 
+        VisitSession session = VisitSession.Instance;
+        if (session != null && session.Result != null) return;
+
         LastResult = OutfitEvaluator.Evaluate(
             currentOrder,
             dressUpManager
@@ -110,6 +120,13 @@ public class OrderManager : MonoBehaviour
 
         if (LastResult == null)
         {
+            return;
+        }
+
+        if (session != null && session.IsInProgress &&
+            session.CurrentOrder == currentOrder)
+        {
+            session.CompleteVisit(LastResult, dressUpManager.GetEquippedClothes());
             return;
         }
 
@@ -145,6 +162,9 @@ public class OrderManager : MonoBehaviour
     [ContextMenu("Test - Next Order")]
     public void NextOrder()
     {
+        if (VisitSession.Instance != null && VisitSession.Instance.IsInProgress)
+            return;
+
         if (!Application.isPlaying ||
             !isActiveAndEnabled ||
             orders == null ||
@@ -195,6 +215,7 @@ public class OrderManager : MonoBehaviour
             case ClothingColor.Pink: return "Rosa";
             case ClothingColor.Black: return "Negro";
             case ClothingColor.Purple: return "Morado";
+            case ClothingColor.Blue: return "Azul";
             default: return color.ToString();
         }
     }
