@@ -16,7 +16,9 @@ public class DressUpManager : MonoBehaviour
         {
             if (slot != null)
             {
-                EquipSlot(slot.Category, slot.InitialIndex);
+                RemoveSlot(slot.Category);
+                if (slot.InitialIndex >= 0)
+                    EquipSlot(slot.Category, slot.InitialIndex);
             }
         }
     }
@@ -57,6 +59,18 @@ public class DressUpManager : MonoBehaviour
         {
             Debug.LogWarning("Indice de prenda no valido");
             return;
+        }
+
+        // El inventario pertenece exclusivamente al vestidor.
+        if (index >= 0 && TryGetComponent(out BoutiqueStock stock))
+        {
+            GameObject target = items[index];
+            ClothingItem item = target != null ? target.GetComponent<ClothingItem>() : null;
+            if (item == null || !stock.CanEquip(item.Data) || item.Data.Category != category)
+            {
+                Debug.LogWarning($"Prenda agotada o sin configurar: {category} [{index}]", this);
+                return;
+            }
         }
 
         for (int i = 0; i < items.Length; i++)

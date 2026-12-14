@@ -15,6 +15,10 @@ public class DialogueData : ScriptableObject
     [SerializeField] private OrderData order;
     [SerializeField] private DialogueLine[] lines;
 
+    [Header("Respuestas después del vestidor")]
+    [SerializeField] private ReactionSet reactions;
+    public ReactionSet Reactions => reactions;
+
     public OrderData Order => order;
     public DialogueLine[] Lines => lines;
 }

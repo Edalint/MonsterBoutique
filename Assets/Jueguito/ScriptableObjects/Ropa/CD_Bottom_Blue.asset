@@ -15,7 +15,12 @@ MonoBehaviour:
   id: BOTTOM_001
   displayName: Falda Azul
   category: 1
+  styleAsset: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}
+  mainColor: {fileID: 11400000, guid: 39d6767a7ac95a24cb6591ea585b80bc, type: 2}
+  extraColors: []
+  catalogConverted: 0
   style: 2
   color: 3
+  additionalColors: 
   purchasePrice: 16
   salePrice: 32

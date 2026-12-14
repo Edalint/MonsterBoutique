@@ -1443,7 +1443,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1743718841685245838, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
   m_PrefabInstance: {fileID: 4603782143838831670}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4603782143838831671}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91d3e5a557adb8347bb4bd43936f24d4, type: 3}
@@ -3970,8 +3970,45 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3087420971319305778, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4603782143838831672}
   m_SourcePrefab: {fileID: 100100000, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
+--- !u!1 &4603782143838831671 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3087420971319305778, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
+  m_PrefabInstance: {fileID: 4603782143838831670}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4603782143838831672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4603782143838831671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5799fcf8375bee41b8305ff51aece1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutiqueStock
+  rows:
+  - item: {fileID: 11400000, guid: 130285456dfdfe54aa13d74cf910051e, type: 2}
+    initialQuantity: 1
+    button: {fileID: 621076299}
+  - item: {fileID: 11400000, guid: 4eed6aa5c3d66b2438ca0ada4cd89dce, type: 2}
+    initialQuantity: 0
+    button: {fileID: 748909177}
+  - item: {fileID: 11400000, guid: 4fc7cbd3115897342bbc47a795844197, type: 2}
+    initialQuantity: 1
+    button: {fileID: 56533535}
+  - item: {fileID: 11400000, guid: 354580d29b639f340b6403c7e4a8541e, type: 2}
+    initialQuantity: 1
+    button: {fileID: 1885946779}
+  - item: {fileID: 11400000, guid: a67fa9cdb310a5448b4f8ddad684f194, type: 2}
+    initialQuantity: 1
+    button: {fileID: 1643432096}
+  testItem: {fileID: 11400000, guid: 4eed6aa5c3d66b2438ca0ada4cd89dce, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

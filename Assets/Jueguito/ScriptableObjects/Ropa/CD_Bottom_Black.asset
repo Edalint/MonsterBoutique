@@ -15,7 +15,12 @@ MonoBehaviour:
   id: BOTTOM_003
   displayName: Falda Negra
   category: 1
+  styleAsset: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}
+  mainColor: {fileID: 11400000, guid: 325eeee48e3cd6d419caf36a01f71609, type: 2}
+  extraColors: []
+  catalogConverted: 0
   style: 1
   color: 1
+  additionalColors: 
   purchasePrice: 15
   salePrice: 30

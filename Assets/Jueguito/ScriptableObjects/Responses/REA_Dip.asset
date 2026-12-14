@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 783667b1c33bca44ea4b3f666a94f26b, type: 3}
+  m_Name: REA_Dip
+  m_EditorClassIdentifier: Assembly-CSharp::ReactionSet
+  incomplete:
+  - speaker: 0
+    text: "Espera, \xBFy el resto del pedido?"
+  - speaker: 1
+    text: "Tienes raz\xF3n. Me he dejado algo."
+  perfect:
+  - speaker: 0
+    text: "\xA1Este me lo llevo puesto! Ahora s\xED, te cuento lo del escaparate."
+  - speaker: 1
+    text: "\xBFEl de enfrente? \xBFQui\xE9n encendi\xF3 las luces?"
+  - speaker: 0
+    text: "Nadie. El maniqu\xED las enciende cuando se queda solo."
+  happy:
+  - speaker: 0
+    text: "Me gusta. Le dar\xE9 mi toque y ya lo tengo."
+  - speaker: 0
+    text: "Por cierto, si el maniqu\xED de enfrente te saluda, devu\xE9lvele el saludo."
+  unsure:
+  - speaker: 0
+    text: "Hay algo que me gusta, pero todav\xEDa no me veo con el conjunto."
+  - speaker: 1
+    text: "La pr\xF3xima vez afinamos un poco m\xE1s."
+  unhappy:
+  - speaker: 0
+    text: "Creo que no me expliqu\xE9 bien. Buscaba algo bastante distinto."

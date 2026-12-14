@@ -15,7 +15,12 @@ MonoBehaviour:
   id: BOTTOM_002
   displayName: Falda Morada
   category: 1
+  styleAsset: {fileID: 11400000, guid: e116e40c1b99dbe4d8488468500b6d95, type: 2}
+  mainColor: {fileID: 11400000, guid: 8e68429e4f766d64eb5a41e53296ca0a, type: 2}
+  extraColors: []
+  catalogConverted: 0
   style: 0
   color: 2
+  additionalColors: 
   purchasePrice: 15
   salePrice: 30

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public enum ClothingCategory
@@ -38,9 +37,15 @@ public class ClothingData : ScriptableObject
     [SerializeField] private ClothingCategory category;
 
     [Header("Fashion")]
-    [SerializeField] private FashionStyle style;
-    [SerializeField] private ClothingColor color;
-    [SerializeField] private ClothingColor[] additionalColors;
+    [SerializeField] private StyleData styleAsset;
+    [SerializeField] private ColorData mainColor;
+    [SerializeField] private ColorData[] extraColors;
+
+    // Copia de los valores antiguos para la migración del editor.
+    [SerializeField, HideInInspector] private bool catalogConverted;
+    [SerializeField, HideInInspector] private FashionStyle style;
+    [SerializeField, HideInInspector] private ClothingColor color;
+    [SerializeField, HideInInspector] private ClothingColor[] additionalColors;
 
     [Header("Economy")]
     [SerializeField, Min(0)] private int purchasePrice;
@@ -49,29 +54,15 @@ public class ClothingData : ScriptableObject
     public string Id => id;
     public string DisplayName => displayName;
     public ClothingCategory Category => category;
-    public FashionStyle Style => style;
-    public ClothingColor Color => color;
+    public StyleData Style => styleAsset;
+    public ColorData Color => mainColor;
     public int PurchasePrice => purchasePrice;
     public int SalePrice => salePrice;
 
-    public bool HasColor(ClothingColor requestedColor)
+    public bool HasColor(ColorData requestedColor)
     {
-        if (color == requestedColor)
-        {
-            return true;
-        }
-
-        if (additionalColors != null)
-        {
-            foreach (ClothingColor extraColor in additionalColors)
-            {
-                if (extraColor == requestedColor)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return requestedColor != null &&
+            (mainColor == requestedColor ||
+             (extraColors != null && System.Array.IndexOf(extraColors, requestedColor) >= 0));
     }
 }

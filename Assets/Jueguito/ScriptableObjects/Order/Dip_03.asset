@@ -17,6 +17,10 @@ MonoBehaviour:
   customer: {fileID: 11400000, guid: 2794aed486664764db9c5c92196c80ec, type: 2}
   quote: ojo con las faldas moradas
   requiresStyle: 1
+  requestedStyle: {fileID: 11400000, guid: e116e40c1b99dbe4d8488468500b6d95, type: 2}
+  catalogConverted: 0
   requiredStyle: 0
+  requestedColors:
+  - {fileID: 11400000, guid: 8e68429e4f766d64eb5a41e53296ca0a, type: 2}
   requiredColors: 02000000
   requiredCategories: 01000000

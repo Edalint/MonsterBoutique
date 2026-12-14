@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [CreateAssetMenu(
@@ -18,10 +17,13 @@ public class OrderData : ScriptableObject
 
     [Header("Style Requirement")]
     [SerializeField] private bool requiresStyle = true;
-    [SerializeField] private FashionStyle requiredStyle;
+    [SerializeField] private StyleData requestedStyle;
+    [SerializeField, HideInInspector] private bool catalogConverted;
+    [SerializeField, HideInInspector] private FashionStyle requiredStyle;
 
     [Header("Color Requirements")]
-    [SerializeField] private ClothingColor[] requiredColors;
+    [SerializeField] private ColorData[] requestedColors;
+    [SerializeField, HideInInspector] private ClothingColor[] requiredColors;
 
     [Header("Required Categories")]
     [SerializeField] private ClothingCategory[] requiredCategories;
@@ -32,8 +34,8 @@ public class OrderData : ScriptableObject
     public string Quote => quote;
 
     public bool RequiresStyle => requiresStyle;
-    public FashionStyle RequiredStyle => requiredStyle;
+    public StyleData RequiredStyle => requestedStyle;
 
-    public ClothingColor[] RequiredColors => requiredColors;
+    public ColorData[] RequiredColors => requestedColors;
     public ClothingCategory[] RequiredCategories => requiredCategories;
 }

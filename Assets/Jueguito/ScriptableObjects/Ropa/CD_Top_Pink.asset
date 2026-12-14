@@ -15,7 +15,12 @@ MonoBehaviour:
   id: TOP_001
   displayName: Camiseta rosa
   category: 0
+  styleAsset: {fileID: 11400000, guid: 3fc1f1d86daeb88409291ee89403afa1, type: 2}
+  mainColor: {fileID: 11400000, guid: 7e2a957b826ee0a44a2cface5c69bcb0, type: 2}
+  extraColors: []
+  catalogConverted: 0
   style: 0
   color: 0
+  additionalColors: 
   purchasePrice: 10
   salePrice: 20

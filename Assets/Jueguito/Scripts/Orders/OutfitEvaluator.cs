@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 
 public class OrderResult
@@ -22,7 +21,8 @@ public static class OutfitEvaluator
     {
         if (order == null || wardrobe == null ||
             order.RequiredCategories == null ||
-            order.RequiredCategories.Length == 0)
+            order.RequiredCategories.Length == 0 ||
+            (order.RequiresStyle && order.RequiredStyle == null))
         {
             return null;
         }
@@ -36,20 +36,21 @@ public static class OutfitEvaluator
             );
 
         // Colores solicitados sin duplicados
-        HashSet<ClothingColor> requestedColors =
-            new HashSet<ClothingColor>();
+        HashSet<ColorData> requestedColors =
+            new HashSet<ColorData>();
 
         if (order.RequiredColors != null)
         {
-            foreach (ClothingColor color in order.RequiredColors)
+            foreach (ColorData color in order.RequiredColors)
             {
+                if (color == null) return null;
                 requestedColors.Add(color);
             }
         }
 
         // Colores encontrados en el conjunto
-        HashSet<ClothingColor> foundColors =
-            new HashSet<ClothingColor>();
+        HashSet<ColorData> foundColors =
+            new HashSet<ColorData>();
 
         int equippedCount = 0;
         int matchingStyleCount = 0;
@@ -75,7 +76,7 @@ public static class OutfitEvaluator
             }
 
             // Buscar todos los colores solicitados
-            foreach (ClothingColor color in requestedColors)
+            foreach (ColorData color in requestedColors)
             {
                 if (clothing.HasColor(color))
                 {

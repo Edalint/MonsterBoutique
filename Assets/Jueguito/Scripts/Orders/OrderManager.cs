@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 using System.Linq;
@@ -54,7 +53,9 @@ public class OrderManager : MonoBehaviour
         if (order == null ||
             order.Customer == null ||
             order.RequiredCategories == null ||
-            order.RequiredCategories.Length == 0)
+            order.RequiredCategories.Length == 0 ||
+            (order.RequiresStyle && order.RequiredStyle == null) ||
+            (order.RequiredColors != null && order.RequiredColors.Any(c => c == null)))
         {
             currentOrder = null;
             LastResult = null;
@@ -62,7 +63,7 @@ public class OrderManager : MonoBehaviour
             requestText.text = "Pedido no disponible";
             resultText.text = "";
 
-            Debug.LogWarning("El pedido no es valido");
+            Debug.LogWarning("Revisa la migración, la clienta, las categorías y las fichas del pedido");
             return;
         }
 
@@ -76,7 +77,7 @@ public class OrderManager : MonoBehaviour
     private void ShowOrderDetails()
     {
         string style = currentOrder.RequiresStyle
-            ? StyleLabel(currentOrder.RequiredStyle)
+            ? currentOrder.RequiredStyle.DisplayName
             : "Libre";
 
         string colors = "Libres";
@@ -87,7 +88,7 @@ public class OrderManager : MonoBehaviour
             colors = string.Join(", ",
                 currentOrder.RequiredColors
                     .Distinct()
-                    .Select(ColorLabel));
+                    .Select(color => color.DisplayName));
         }
 
         string categories = string.Join(", ",
@@ -105,7 +106,7 @@ public class OrderManager : MonoBehaviour
     // Evaluar el conjunto
     public void ConfirmOutfit()
     {
-        if (!isActiveAndEnabled || currentOrder == null)
+        if (ShopAccess.Busy || !isActiveAndEnabled || currentOrder == null)
         {
             return;
         }
@@ -126,7 +127,15 @@ public class OrderManager : MonoBehaviour
         if (session != null && session.IsInProgress &&
             session.CurrentOrder == currentOrder)
         {
-            session.CompleteVisit(LastResult, dressUpManager.GetEquippedClothes());
+            ClothingData[] outfit = dressUpManager.GetEquippedClothes();
+            BoutiqueStock stock = dressUpManager.GetComponent<BoutiqueStock>();
+            if (stock == null || !stock.ResolveSale(currentOrder, LastResult, outfit))
+            {
+                resultText.text = "Revisa las existencias y el componente Boutique Stock.";
+                LastResult = null;
+                return;
+            }
+            session.CompleteVisit(LastResult, outfit);
             return;
         }
 
@@ -197,26 +206,4 @@ public class OrderManager : MonoBehaviour
         }
     }
 
-    private static string StyleLabel(FashionStyle style)
-    {
-        switch (style)
-        {
-            case FashionStyle.Cute: return "Cute";
-            case FashionStyle.Gothic: return "Gotico";
-            case FashionStyle.Casual: return "Casual";
-            default: return style.ToString();
-        }
-    }
-
-    private static string ColorLabel(ClothingColor color)
-    {
-        switch (color)
-        {
-            case ClothingColor.Pink: return "Rosa";
-            case ClothingColor.Black: return "Negro";
-            case ClothingColor.Purple: return "Morado";
-            case ClothingColor.Blue: return "Azul";
-            default: return color.ToString();
-        }
-    }
 }
