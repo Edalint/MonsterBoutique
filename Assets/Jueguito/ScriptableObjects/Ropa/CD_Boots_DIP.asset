@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c68061b2a73b7a34698d4a2cf362e738, type: 3}
+  m_Name: CD_Boots_DIP
+  m_EditorClassIdentifier: Assembly-CSharp::ClothingData
+  id: SHOES_001
+  displayName: Botas Dip
+  category: 2
+  styleAsset: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}
+  mainColor: {fileID: 11400000, guid: 325eeee48e3cd6d419caf36a01f71609, type: 2}
+  extraColors:
+  - {fileID: 11400000, guid: c0382a40e3680a44b884cd3e2ea65015, type: 2}
+  - {fileID: 11400000, guid: 17e847910c505b84996358e5ed35e9d6, type: 2}
+  catalogConverted: 0
+  style: 0
+  color: 0
+  additionalColors: 
+  purchasePrice: 10
+  salePrice: 20

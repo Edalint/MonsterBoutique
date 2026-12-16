@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 398acb07fd5c18e4e8d40eba425c7beb, type: 3}
-  m_Name: ST_Rosita
+  m_Name: ST_Punk
   m_EditorClassIdentifier: Assembly-CSharp::StyleData
-  displayName: 
+  displayName: PUNK

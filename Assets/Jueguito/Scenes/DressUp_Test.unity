@@ -938,6 +938,7 @@ GameObject:
   - component: {fileID: 309103300}
   - component: {fileID: 309103299}
   - component: {fileID: 309103298}
+  - component: {fileID: 309103302}
   m_Layer: 5
   m_Name: DressUpCanvas
   m_TagString: Untagged
@@ -1031,6 +1032,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &309103302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 309103297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75f56946543bc9f4181060923928812b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoutiqueUI
+  intensidadUI: 1
+  pixeladoUI: 1
 --- !u!1 &340796145
 GameObject:
   m_ObjectHideFlags: 0
@@ -1540,7 +1555,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 3
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -2861,7 +2876,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 0, y: -1.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1233662146
 MonoBehaviour:
@@ -3163,7 +3178,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 40
+  field of view: 32.3
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -3629,7 +3644,7 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -3719,7 +3734,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 143.8}
+  m_SizeDelta: {x: 0, y: 90.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1909931363
 MonoBehaviour:
@@ -3776,7 +3791,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -4196,7 +4211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6596878885286920279, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.26
       objectReference: {fileID: 0}
     - target: {fileID: 6596878885286920279, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -4204,7 +4219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6596878885286920279, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 6596878885286920279, guid: 251f90e1fcda4af43835a0de2a311ed7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4267,7 +4282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoutiqueStock
   rows:
-  - item: {fileID: 11400000, guid: 130285456dfdfe54aa13d74cf910051e, type: 2}
+  - item: {fileID: 11400000, guid: 0eb4488c76800ca4db4a4ca7aac29d6c, type: 2}
     initialQuantity: 0
     button: {fileID: 621076299}
   - item: {fileID: 11400000, guid: 4eed6aa5c3d66b2438ca0ada4cd89dce, type: 2}
@@ -4276,7 +4291,7 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 4fc7cbd3115897342bbc47a795844197, type: 2}
     initialQuantity: 0
     button: {fileID: 56533535}
-  - item: {fileID: 11400000, guid: 354580d29b639f340b6403c7e4a8541e, type: 2}
+  - item: {fileID: 11400000, guid: 6cd273326fa87e34d8659c464a13c960, type: 2}
     initialQuantity: 0
     button: {fileID: 1885946779}
   - item: {fileID: 11400000, guid: a67fa9cdb310a5448b4f8ddad684f194, type: 2}

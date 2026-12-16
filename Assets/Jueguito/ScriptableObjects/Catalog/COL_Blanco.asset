@@ -9,7 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 398acb07fd5c18e4e8d40eba425c7beb, type: 3}
-  m_Name: ST_Morado
-  m_EditorClassIdentifier: Assembly-CSharp::StyleData
-  displayName: 
+  m_Script: {fileID: 11500000, guid: a18424a2470edec42925c729f2f969af, type: 3}
+  m_Name: COL_Blanco
+  m_EditorClassIdentifier: Assembly-CSharp::ColorData
+  displayName: BLANCO
+  swatch: {r: 1, g: 1, b: 1, a: 1}
