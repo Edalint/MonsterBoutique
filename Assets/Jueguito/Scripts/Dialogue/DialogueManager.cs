@@ -76,7 +76,7 @@ public class DialogueManager : MonoBehaviour
         if (orderNote != null)
         {
             orderNote.gameObject.SetActive(last);
-            orderNote.text = "PEDIDO\n" + dialogue.Order.Quote;
+            orderNote.text = dialogue.Order.Quote;
         }
     }
 
