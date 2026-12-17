@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Dip_02
   m_EditorClassIdentifier: Assembly-CSharp::OrderData
   id: CUS_Dip
-  orderName: Barbie dandolo todo
+  orderName: Camiseta rosa
   customer: {fileID: 11400000, guid: 2794aed486664764db9c5c92196c80ec, type: 2}
-  quote: top rosita hear me out
+  showDressUpHelp: 0
+  quote: Quiero una camiseta rosa!
   requiresStyle: 1
   requestedStyle: {fileID: 11400000, guid: 3fc1f1d86daeb88409291ee89403afa1, type: 2}
   catalogConverted: 0

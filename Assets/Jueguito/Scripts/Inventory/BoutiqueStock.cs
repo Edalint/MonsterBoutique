@@ -27,7 +27,7 @@ public class BoutiqueStock : MonoBehaviour
     private readonly Dictionary<Button, string> labels = new Dictionary<Button, string>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetSession()
+    public static void ResetSession()
     {
         quantities.Clear();
         initialized = false;

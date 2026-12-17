@@ -5,7 +5,10 @@ using UnityEngine.UI;
 public class DialogueManager : MonoBehaviour
 {
     [Header("Visita")]
-    [SerializeField] private DialogueData dialogue;
+    [Tooltip("Una conversación por pedido, en orden de juego.")]
+    [SerializeField] private DialogueData[] secuencia;
+    private DialogueData dialogue;
+    private bool Ultimo => session.Position + 1 >= secuencia.Length;
     [SerializeField] private DressUpManager customerView;
     [Header("Interfaz")]
     [SerializeField] private TMP_Text speakerText;
@@ -31,18 +34,24 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        if (session.Dialogue != null) dialogue = session.Dialogue;
-
-        if (dialogue == null || dialogue.Order == null ||
-            dialogue.Order.Customer == null || dialogue.Lines == null ||
-            dialogue.Lines.Length == 0 ||
-            System.Array.Exists(dialogue.Lines,
-                line => line == null || string.IsNullOrWhiteSpace(line.text)))
+        if (secuencia == null || secuencia.Length == 0 || session.Position >= secuencia.Length)
         {
-            Debug.LogError("Comprueba la conversación, sus frases, el pedido y la clienta.");
+            Debug.LogError("Configura Secuencia en DialogueManager.",this);
             enabled = false;
             return;
         }
+        foreach (var entry in secuencia)
+        {
+            if (!entry || !entry.Order || !entry.Order.Customer ||
+                entry.Lines == null || entry.Lines.Length == 0 ||
+                System.Array.Exists(entry.Lines,l => l == null || string.IsNullOrWhiteSpace(l.text)))
+            {
+                Debug.LogError("Revisa las entradas de Secuencia y sus frases.",this);
+                enabled = false;
+                return;
+            }
+        }
+        dialogue = session.Dialogue != null ? session.Dialogue : secuencia[session.Position];
 
         nextButton.onClick.AddListener(AdvanceDialogue);
         if (session.Result != null) ShowReturn();
@@ -85,7 +94,16 @@ public class DialogueManager : MonoBehaviour
         if (leaving || !isActiveAndEnabled) return;
         if (finished)
         {
-            Restart();
+            if (Ultimo)
+            {
+                leaving = session.ReturnToMenu();
+                nextButton.interactable = !leaving;
+            }
+            else if (session.Advance())
+            {
+                dialogue = secuencia[session.Position];
+                Restart();
+            }
             return;
         }
         if (reply != null)
@@ -161,9 +179,12 @@ public class DialogueManager : MonoBehaviour
         string status = result.IsComplete ? "Pedido completo" : "Faltan prendas";
         speakerText.text = "Resultado";
         dialogueText.text = $"{status} · Satisfacción: {result.TotalPercent:0.#}%\n{BoutiqueStock.Receipt}";
-        nextButtonText.text = "Repetir visita";
+        string action = Ultimo ? "Volver al menú" : "Siguiente pedido";
+        nextButtonText.text = action;
+        // La interfaz personalizada utiliza una flecha con el rótulo oculto.
+        if (!nextButtonText.gameObject.activeInHierarchy || !nextButtonText.enabled || nextButtonText.color.a < 0.01f)
+            dialogueText.text += "\n<size=75%>" + action + "</size>";
         finished = true;
         reply = null;
-        session.ClearVisit();
     }
 }

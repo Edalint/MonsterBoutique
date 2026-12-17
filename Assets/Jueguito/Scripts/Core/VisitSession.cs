@@ -7,6 +7,32 @@ public class VisitSession : MonoBehaviour
     public const string Novel = "VisualNovel_Scene";
     public const string Wardrobe = "DressUp_Test";
 
+    public int Position { get; private set; }
+
+    public bool Advance()
+    {
+        if (Result == null) return false;
+        Position++;
+        ClearVisit();
+        return true;
+    }
+
+    public bool ReturnToMenu()
+    {
+        if (!Application.CanStreamedLevelBeLoaded("Menu"))
+        {
+            Debug.LogError("Activa Menu en Build Profiles > Scene List.");
+            return false;
+        }
+        ClearVisit();
+        Position = 0;
+        BoutiqueStock.ResetSession();
+        Instance = null;
+        Destroy(gameObject);
+        SceneManager.LoadScene("Menu", LoadSceneMode.Single);
+        return true;
+    }
+
     public DialogueData Dialogue { get; private set; }
     public OrderData CurrentOrder => Dialogue != null ? Dialogue.Order : null;
     public OrderResult Result { get; private set; }

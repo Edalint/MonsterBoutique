@@ -12,9 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f8ff8672349cb6438b5601f3a236d67, type: 3}
   m_Name: DLG_DIP02
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  order: {fileID: 11400000, guid: 9e79e45e2af8dc74da1e02ceeb2e9dfb, type: 2}
+  order: {fileID: 11400000, guid: 8382be6213a41134e96c3f11df8aea06, type: 2}
   lines:
   - speaker: 0
-    text: hola
+    text: Buenas otra vez!
+  - speaker: 1
+    text: "Si hombre, Dip. \xBFQu\xE9 tal?"
   - speaker: 0
-    text: rosa y tallalalalalalal
+    text: Bien bien, esta vez te quiero encargar solo una prenda.
+  - speaker: 1
+    text: Claro! Que quieres.
+  - speaker: 0
+    text: "Una camiseta rosa, me quedar\xEDa estupendo con otro pantal\xF3n que me
+      lleg\xF3 ayer!"
+  reactions: {fileID: 11400000, guid: b9b60bb05f184e84288b04075e3d9f40, type: 2}

@@ -12,9 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f8ff8672349cb6438b5601f3a236d67, type: 3}
   m_Name: DLG_DIP03
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
-  order: {fileID: 11400000, guid: 9e79e45e2af8dc74da1e02ceeb2e9dfb, type: 2}
+  order: {fileID: 11400000, guid: dd77624a66156ea44b0446827fd3b674, type: 2}
   lines:
   - speaker: 0
-    text: mi ma
+    text: "Jajaja aqu\xED estoy de nuevo."
+  - speaker: 1
+    text: En que puedo ayudarte, Dip?
   - speaker: 0
-    text: ahora morada
+    text: "Pues me gustar\xEDa un conjunto g\xF3tico esta vez."
+  - speaker: 0
+    text: 'Con negro y azul... '
+  reactions: {fileID: 11400000, guid: b9b60bb05f184e84288b04075e3d9f40, type: 2}

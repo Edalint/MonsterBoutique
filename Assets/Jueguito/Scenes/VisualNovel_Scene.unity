@@ -437,7 +437,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7159915869f5e2243921ac4eef79d61c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueManager
-  dialogue: {fileID: 11400000, guid: ed105d4cf12ae294582194590769a3b3, type: 2}
+  secuencia:
+  - {fileID: 11400000, guid: ed105d4cf12ae294582194590769a3b3, type: 2}
+  - {fileID: 11400000, guid: 827ea87c5422efb468181631f498b15e, type: 2}
+  - {fileID: 11400000, guid: 5102c46faa262d346aaeacfe88ff2e16, type: 2}
   customerView: {fileID: 660731148}
   speakerText: {fileID: 1450240916}
   dialogueText: {fileID: 180502182}

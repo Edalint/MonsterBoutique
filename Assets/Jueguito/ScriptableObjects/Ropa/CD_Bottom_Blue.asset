@@ -15,7 +15,7 @@ MonoBehaviour:
   id: BOTTOM_001
   displayName: Falda Blue
   category: 1
-  styleAsset: {fileID: 11400000, guid: e116e40c1b99dbe4d8488468500b6d95, type: 2}
+  styleAsset: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}
   mainColor: {fileID: 11400000, guid: 39d6767a7ac95a24cb6591ea585b80bc, type: 2}
   extraColors: []
   catalogConverted: 0

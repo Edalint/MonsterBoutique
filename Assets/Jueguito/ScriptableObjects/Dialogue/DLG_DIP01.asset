@@ -15,12 +15,14 @@ MonoBehaviour:
   order: {fileID: 11400000, guid: 9e79e45e2af8dc74da1e02ceeb2e9dfb, type: 2}
   lines:
   - speaker: 0
-    text: "\xBFHas o\xEDdo lo del escaparate de enfrente?"
+    text: Buenas tardes! Eres nueva en el barrio por lo que veo.
   - speaker: 1
-    text: "\xBFEl que tiene las luces encendidas desde anoche?"
+    text: Sip, no me esperaba que estuviera lleno... de monstruos.
   - speaker: 0
-    text: "S\xED. Luego te lo cuento, que llego tarde a una cita."
+    text: "Jajajaja, no es para tanto mujer, aqu\xED no mordemos... tanto"
+  - speaker: 1
+    text: Jajaja....
   - speaker: 0
-    text: "\xBFMe buscas una parte de arriba y otra de abajo? Quiero un estilo g\xF3tico
-      y que haya negro en el conjunto."
+    text: "Bueno, me llamo Dip y este conjunto est\xE1 ya batante sucio, me podr\xEDas
+      crear un conjunto igual?"
   reactions: {fileID: 11400000, guid: b9b60bb05f184e84288b04075e3d9f40, type: 2}

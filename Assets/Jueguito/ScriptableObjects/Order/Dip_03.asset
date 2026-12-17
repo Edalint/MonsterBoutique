@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: Dip_03
   m_EditorClassIdentifier: Assembly-CSharp::OrderData
   id: CUS_Dip
-  orderName: morado morado
+  orderName: Conjunto gotico
   customer: {fileID: 11400000, guid: 2794aed486664764db9c5c92196c80ec, type: 2}
-  quote: ojo con las faldas moradas
+  showDressUpHelp: 0
+  quote: "Quiero un conjunto g\xF3tico."
   requiresStyle: 1
-  requestedStyle: {fileID: 11400000, guid: e116e40c1b99dbe4d8488468500b6d95, type: 2}
+  requestedStyle: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}
   catalogConverted: 0
   requiredStyle: 0
   requestedColors:
-  - {fileID: 11400000, guid: 8e68429e4f766d64eb5a41e53296ca0a, type: 2}
+  - {fileID: 11400000, guid: 39d6767a7ac95a24cb6591ea585b80bc, type: 2}
+  - {fileID: 11400000, guid: 325eeee48e3cd6d419caf36a01f71609, type: 2}
   requiredColors: 02000000
   requiredCategories: 01000000
