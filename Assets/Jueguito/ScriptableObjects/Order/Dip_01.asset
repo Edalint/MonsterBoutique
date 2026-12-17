@@ -15,6 +15,7 @@ MonoBehaviour:
   id: CUS_Dip
   orderName: Gotica culona
   customer: {fileID: 11400000, guid: 2794aed486664764db9c5c92196c80ec, type: 2}
+  showDressUpHelp: 1
   quote: kiero ser gotica culona
   requiresStyle: 1
   requestedStyle: {fileID: 11400000, guid: 42b9694d8a627a741ac66b2ac6c638a0, type: 2}

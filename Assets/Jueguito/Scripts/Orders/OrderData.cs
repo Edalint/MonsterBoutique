@@ -11,6 +11,11 @@ public class OrderData : ScriptableObject
     [SerializeField] private string orderName;
     [SerializeField] private CustomerData customer;
 
+    [Header("Ayuda del vestidor")]
+    [InspectorName("Mostrar ayuda al entrar")]
+    [SerializeField] private bool showDressUpHelp;
+    public bool ShowDressUpHelp => showDressUpHelp;
+
     [Header("Order Summary")]
     [SerializeField, TextArea(2, 4)]
     private string quote;

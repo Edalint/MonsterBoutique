@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c68061b2a73b7a34698d4a2cf362e738, type: 3}
   m_Name: CD_Bottom_DIP
   m_EditorClassIdentifier: Assembly-CSharp::ClothingData
-  id: BOTTOM_004
+  id: BOTTOM_002
   displayName: Falda Dip
   category: 1
   styleAsset: {fileID: 11400000, guid: e116e40c1b99dbe4d8488468500b6d95, type: 2}

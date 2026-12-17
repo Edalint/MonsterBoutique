@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c68061b2a73b7a34698d4a2cf362e738, type: 3}
-  m_Name: CD_Top_Pink
+  m_Name: CD_Bottom_Pink
   m_EditorClassIdentifier: Assembly-CSharp::ClothingData
-  id: TOP_001
-  displayName: Camiseta rosa
-  category: 0
+  id: BOTTOM_003
+  displayName: Falda Rosa
+  category: 1
   styleAsset: {fileID: 11400000, guid: 3fc1f1d86daeb88409291ee89403afa1, type: 2}
   mainColor: {fileID: 11400000, guid: 7e2a957b826ee0a44a2cface5c69bcb0, type: 2}
   extraColors: []
   catalogConverted: 0
-  style: 0
-  color: 0
+  style: 2
+  color: 3
   additionalColors: 
-  purchasePrice: 10
-  salePrice: 20
+  purchasePrice: 16
+  salePrice: 32

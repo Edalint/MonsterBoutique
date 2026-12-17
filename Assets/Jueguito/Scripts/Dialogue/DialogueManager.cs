@@ -159,7 +159,7 @@ public class DialogueManager : MonoBehaviour
     {
         OrderResult result = session.Result;
         string status = result.IsComplete ? "Pedido completo" : "Faltan prendas";
-        speakerText.text = "Resultado de la visita";
+        speakerText.text = "Resultado";
         dialogueText.text = $"{status} · Satisfacción: {result.TotalPercent:0.#}%\n{BoutiqueStock.Receipt}";
         nextButtonText.text = "Repetir visita";
         finished = true;
